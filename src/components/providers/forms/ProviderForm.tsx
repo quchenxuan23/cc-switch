@@ -150,6 +150,7 @@ import {
   type AgyGatewayDraft,
 } from "./AgyGatewayFields";
 import { McodeProviderForm } from "./McodeProviderForm";
+import { AegisProviderForm } from "./AegisProviderForm";
 import { WorkBuddyProviderForm } from "./WorkBuddyProviderForm";
 import { CodebuddyProviderForm } from "./CodebuddyProviderForm";
 import { PiProviderForm } from "./PiProviderForm";
@@ -404,6 +405,7 @@ function CodexConfigEditorWithName({
 }
 
 export function ProviderForm(props: ProviderFormProps) {
+  if (props.appId === "aegis") return <AegisProviderForm {...props} />;
   if (props.appId === "kimi") return <KimiProviderForm {...props} />;
   if (props.appId === "qoder") return <QoderProviderForm {...props} />;
   if (props.appId === "copilot") return <CopilotProviderForm {...props} />;

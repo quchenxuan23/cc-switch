@@ -1328,7 +1328,8 @@
         "invalidResponse": "サービスが無効なデータを返しました",
         "unavailable": "サービスからデータを取得できません"
       }
-    }
+    },
+    "browsePlaceholderAegis": "例: /home/<ユーザー名>/.aegis-v3"
   },
   "apps": {
     "claude": "Claude",
@@ -4627,7 +4628,8 @@
       "agy": "公式インストールスクリプトでインストール",
       "copilot": "npm でインストール",
       "omp": "公式インストールスクリプトでインストール"
-    }
+    },
+    "aegisHelp": "AEGIS v3 は ~/.aegis-v3/config.json でマルチモデル CTF スウォーム設定を管理します。"
   },
   "appPage": {
     "moreActions": "{{name}} のその他の操作",
@@ -5887,6 +5889,43 @@
       "collectFirst": "Qoder は未登録の {{name}} でログイン中です。切り替えるとこのログインが上書きされるため、先に認証センターで登録してください。",
       "removeHint": "Qoder は同時に 1 つのアカウントにしかログインできません。別の公式カードを追加すると切り替わります",
       "statusLoading": "アカウントを読み込み中…"
+    }
+  },
+  "aegis": {
+    "form": {
+      "preset": "設定プリセット",
+      "custom": "カスタム",
+      "api": "API プロトコル",
+      "provider": "プロバイダー",
+      "baseUrl": "Base URL",
+      "apiKey": "API キー（ローカルブリッジや環境変数利用時は空欄可）",
+      "leadModel": "リードモデル",
+      "model": "モデル",
+      "reasoningEffort": "推論強度",
+      "judgeModel": "ジャッジモデル",
+      "asyncJudge": "非同期ジャッジ",
+      "addJudge": "ジャッジを追加",
+      "removeJudge": "ジャッジを削除",
+      "tracks": "並列トラック",
+      "track": "トラック",
+      "addTrack": "トラックを追加",
+      "lane": "レーン",
+      "trackPrompt": "トラックプロンプト",
+      "swapModels": "スワップモデル",
+      "swapModel": "スワップモデル",
+      "addSwapModel": "モデルを追加",
+      "remove": "削除",
+      "maxSteps": "最大ステップ数",
+      "wrapUpMs": "ラップアップタイムアウト (ms)",
+      "reproGraceMs": "再現猶予時間 (ms)",
+      "invalidJson": "JSON は AEGIS 設定スキーマとフィールド制限に一致する必要があります。",
+      "presets": {
+        "workbuddySwarm": "WorkBuddy 3モデルスウォーム",
+        "deepseekAnthropic": "DeepSeek Anthropic",
+        "openaiCodex": "OpenAI Codex / Responses",
+        "anthropicClaude": "Anthropic Claude",
+        "openaiCompatible": "カスタム OpenAI 互換エンドポイント"
+      }
     }
   }
 }

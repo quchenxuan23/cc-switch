@@ -641,6 +641,7 @@ describe("SessionManagerPage", () => {
         mcode: false,
         kimi: false,
         dsh: false,
+        aegis: false,
         agy: false,
         omp: false,
         copilot: false,

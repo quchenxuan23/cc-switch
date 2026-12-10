@@ -552,6 +552,8 @@ export interface Settings {
   ompConfigDir?: string;
   // 覆盖 DeepSeek Harness 主目录（相当于 DSH_HOME，可选）
   dshConfigDir?: string;
+  // 覆盖 AEGIS v3 配置目录（可选）
+  aegisConfigDir?: string;
   // 覆盖 Antigravity 配置根目录（可选）
   agyConfigDir?: string;
   // 覆盖 GitHub Copilot CLI 配置目录（可选）

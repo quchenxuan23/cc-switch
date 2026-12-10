@@ -1328,7 +1328,8 @@
         "invalidResponse": "Сервис вернул неверные данные",
         "unavailable": "Сервис не смог предоставить данные"
       }
-    }
+    },
+    "browsePlaceholderAegis": "напр., /home/<пользователь>/.aegis-v3"
   },
   "apps": {
     "claude": "Claude",
@@ -4625,7 +4626,8 @@
       "agy": "Устанавливается официальным скриптом",
       "omp": "Устанавливается официальным скриптом",
       "copilot": "Устанавливается через npm"
-    }
+    },
+    "aegisHelp": "AEGIS v3 управляет ~/.aegis-v3/config.json для мультимодельных CTF-роёв."
   },
   "appPage": {
     "moreActions": "Другие действия для {{name}}",
@@ -5885,6 +5887,43 @@
       "collectFirst": "В Qoder выполнен вход как {{name}}, и этот аккаунт ещё не сохранён. Переключение перезапишет вход, поэтому сначала сохраните его в центре авторизации.",
       "removeHint": "Qoder может быть авторизован только в одном аккаунте. Добавьте другую официальную карточку, чтобы переключиться",
       "statusLoading": "Загрузка аккаунтов…"
+    }
+  },
+  "aegis": {
+    "form": {
+      "preset": "Пресет конфигурации",
+      "custom": "Пользовательский",
+      "api": "Протокол API",
+      "provider": "Провайдер",
+      "baseUrl": "Base URL",
+      "apiKey": "API-ключ (необязательно для локального моста)",
+      "leadModel": "Модель Lead",
+      "model": "Модель",
+      "reasoningEffort": "Уровень рассуждений",
+      "judgeModel": "Модель судьи",
+      "asyncJudge": "Асинхронный судья",
+      "addJudge": "Добавить судью",
+      "removeJudge": "Удалить судью",
+      "tracks": "Параллельные треки",
+      "track": "Трек",
+      "addTrack": "Добавить трек",
+      "lane": "Линия (Lane)",
+      "trackPrompt": "Промпт трека",
+      "swapModels": "Резервные модели",
+      "swapModel": "Резервная модель",
+      "addSwapModel": "Добавить модель",
+      "remove": "Удалить",
+      "maxSteps": "Макс. шагов",
+      "wrapUpMs": "Таймаут завершения (мс)",
+      "reproGraceMs": "Запас на воспроизведение (мс)",
+      "invalidJson": "JSON должен соответствовать схеме и ограничениям AEGIS.",
+      "presets": {
+        "workbuddySwarm": "WorkBuddy рой из 3 моделей",
+        "deepseekAnthropic": "DeepSeek Anthropic",
+        "openaiCodex": "OpenAI Codex / Responses",
+        "anthropicClaude": "Anthropic Claude",
+        "openaiCompatible": "Пользовательский OpenAI-совместимый эндпоинт"
+      }
     }
   }
 }

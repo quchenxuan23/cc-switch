@@ -132,12 +132,14 @@ type Row =
   | { kind: "tool"; tool: ToolName }
   | { kind: "desktop" }
   | { kind: "workbuddy" }
-  | { kind: "zcode" };
+  | { kind: "zcode" }
+  | { kind: "aegis" };
 
 const ROW_BY_APP = Object.fromEntries([
   ["claude-desktop", { kind: "desktop" }],
   ["workbuddy", { kind: "workbuddy" }],
   ["zcode", { kind: "zcode" }],
+  ["aegis", { kind: "aegis" }],
   ...TOOL_NAMES.map((tool) => [TOOL_APP_IDS[tool], { kind: "tool", tool }]),
 ]) as Record<AppId, Row>;
 
@@ -154,7 +156,9 @@ const rowKey = (row: Row): AppId =>
       ? "workbuddy"
       : row.kind === "zcode"
         ? "zcode"
-        : TOOL_APP_IDS[row.tool];
+        : row.kind === "aegis"
+          ? "aegis"
+          : TOOL_APP_IDS[row.tool];
 
 // 只上下拖，且停在本组的列表框里：列表框裁掉超出的部分，拖出去整行会看不见
 const verticalDragModifiers: Modifier[] = [
@@ -300,6 +304,14 @@ export function AppsPage() {
   const { data: zcodeStatus } = useQuery({
     queryKey: ["config-status", "zcode"],
     queryFn: () => getDesktopAppStatus("zcode"),
+    staleTime: 30_000,
+  });
+  const { data: aegisStatus } = useQuery({
+    queryKey: ["config-status", "aegis"],
+    queryFn: async () => {
+      const cfg = await settingsApi.getConfigStatus("aegis");
+      return { connected: cfg.exists, installed: cfg.exists };
+    },
     staleTime: 30_000,
   });
   const {
@@ -523,7 +535,24 @@ export function AppsPage() {
     );
 
   const renderRow = (row: Row, section: RowSection["key"]) =>
-    row.kind === "zcode" ? (
+    row.kind === "aegis" ? (
+      <AppRow
+        key="aegis"
+        app="aegis"
+        name={<span className="truncate">{APP_DISPLAY_NAME.aegis}</span>}
+        version={
+          <span className="inline-flex items-center gap-1 text-caption text-fg-2">
+            {aegisStatus?.connected
+              ? t("appsPage.desktopConnected")
+              : notConnectedLabel(section)}
+            <HelpTip title={APP_DISPLAY_NAME.aegis} align="end">
+              {t("appsPage.aegisHelp")}
+            </HelpTip>
+          </span>
+        }
+        visibility={visibilitySwitch("aegis")}
+      />
+    ) : row.kind === "zcode" ? (
       <AppRow
         key="zcode"
         app="zcode"

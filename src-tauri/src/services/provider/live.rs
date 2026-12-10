@@ -53,6 +53,7 @@ pub(crate) fn provider_exists_in_live_config(
         | AppType::Codex
         | AppType::Gemini
         | AppType::GrokBuild
+        | AppType::Aegis
         | AppType::Agy => Ok(false),
     }
 }
@@ -81,6 +82,7 @@ pub(crate) fn remove_provider_from_live(
         | AppType::Pi
         | AppType::Kimi
         | AppType::Dsh
+        | AppType::Aegis
         | AppType::Agy
         | AppType::Omp
         | AppType::Qoder
@@ -365,7 +367,8 @@ fn settings_contain_common_config(app_type: &AppType, settings: &Value, snippet:
         | AppType::Codebuddy
         | AppType::ZCode
         | AppType::Qoder
-        | AppType::ClaudeDesktop => false,
+        | AppType::ClaudeDesktop
+        | AppType::Aegis => false,
     }
 }
 
@@ -450,7 +453,8 @@ pub(crate) fn remove_common_config_from_settings(
         | AppType::WorkBuddy
         | AppType::Codebuddy
         | AppType::ZCode
-        | AppType::Qoder => Ok(settings.clone()),
+        | AppType::Qoder
+        | AppType::Aegis => Ok(settings.clone()),
     }
 }
 
@@ -785,6 +789,7 @@ pub(crate) fn write_live_snapshot(app_type: &AppType, provider: &Provider) -> Re
             crate::hermes_config::set_provider(&provider.id, provider.settings_config.clone())?;
             log::debug!("Hermes provider '{}' written to live config", provider.id);
         }
+        AppType::Aegis => crate::aegis_config::write_aegis_config(&provider.settings_config)?,
         AppType::Dsh => {
             crate::dsh_config::set_provider(&provider.id, provider.settings_config.clone())?
         }
@@ -1232,6 +1237,16 @@ pub fn read_live_settings(app_type: AppType) -> Result<Value, AppError> {
             "Pi providers are read from Pi's native models file".to_string(),
         )),
         AppType::Agy => crate::agy_config::read_live_settings(),
+        AppType::Aegis => {
+            let path = crate::aegis_config::get_aegis_config_path();
+            if !path.exists() {
+                return Err(AppError::Config(format!(
+                    "AEGIS configuration file not found: {}",
+                    path.display()
+                )));
+            }
+            crate::aegis_config::read_aegis_config()
+        }
         AppType::Omp => Err(AppError::InvalidInput(
             "Oh My Pi providers are read from Oh My Pi's native models file".to_string(),
         )),
@@ -1356,6 +1371,13 @@ pub fn import_default_config(state: &AppState, app_type: AppType) -> Result<bool
                 return Ok(false);
             }
             live
+        }
+        AppType::Aegis => {
+            let path = crate::aegis_config::get_aegis_config_path();
+            if !path.exists() {
+                return Ok(false);
+            }
+            crate::aegis_config::read_aegis_config()?
         }
         AppType::Copilot => {
             // 刚装好、还没在 Copilot 里选过模型时没有 settings.json：同样没什么可导入，不报错。

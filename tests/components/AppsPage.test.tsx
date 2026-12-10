@@ -825,6 +825,7 @@ describe("AppsPage visibility column", () => {
           "mcode",
           "kimi",
           "dsh",
+          "aegis",
           "agy",
           "omp",
           "copilot",

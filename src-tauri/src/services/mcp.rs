@@ -434,6 +434,9 @@ impl McpService {
             AppType::ClaudeDesktop => {
                 log::debug!("Claude Desktop 3P profiles do not use CC Switch MCP sync, skipping");
             }
+            AppType::Aegis => {
+                log::debug!("AEGIS does not support MCP, skipping sync");
+            }
             AppType::Codex => {
                 // Codex uses TOML format, must use the correct function
                 mcp::sync_single_server_to_codex(&server.id, &server.server)?;
@@ -492,6 +495,9 @@ impl McpService {
             }
             AppType::ClaudeDesktop => {
                 log::debug!("Claude Desktop 3P profiles do not use CC Switch MCP sync, skipping");
+            }
+            AppType::Aegis => {
+                log::debug!("AEGIS does not support MCP, skipping remove");
             }
             AppType::Codex => mcp::remove_server_from_codex(id)?,
             AppType::Gemini => mcp::remove_server_from_gemini(id)?,
@@ -559,7 +565,7 @@ impl McpService {
     /// 由 CC Switch 管理 MCP 的应用（Claude Desktop、OpenClaw 不支持）
     pub fn live_sync_apps() -> Vec<AppType> {
         AppType::all()
-            .filter(|app| !matches!(app, AppType::OpenClaw | AppType::ClaudeDesktop))
+            .filter(|app| !matches!(app, AppType::OpenClaw | AppType::ClaudeDesktop | AppType::Aegis))
             .collect()
     }
 
@@ -610,7 +616,7 @@ impl McpService {
         servers: &IndexMap<String, McpServer>,
         app: &AppType,
     ) -> Result<(), AppError> {
-        if matches!(app, AppType::OpenClaw | AppType::ClaudeDesktop) {
+        if matches!(app, AppType::OpenClaw | AppType::ClaudeDesktop | AppType::Aegis) {
             return Ok(());
         }
 
@@ -674,7 +680,7 @@ impl McpService {
             AppType::Copilot => return mcp::copilot::import(state),
             AppType::Codebuddy => return mcp::codebuddy::import(state),
             AppType::Qoder => return mcp::qoder::import(state),
-            AppType::ClaudeDesktop | AppType::OpenClaw => return Ok(0),
+            AppType::ClaudeDesktop | AppType::OpenClaw | AppType::Aegis => return Ok(0),
         };
 
         let mut temp_config = MultiAppConfig::default();

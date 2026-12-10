@@ -122,6 +122,7 @@ const APP_SHORT_NAME: Record<AppId, string> = {
   mcode: "MiniMax",
   kimi: "Kimi",
   dsh: "DSH",
+  aegis: "AEGIS",
   qoder: "Qoder CLI",
   agy: "Antigravity",
   omp: "omp",

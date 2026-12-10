@@ -1,4 +1,5 @@
 import React from "react";
+import { ShieldCheck } from "lucide-react";
 import type { AppId } from "@/lib/api/types";
 import type { VisibleApps } from "@/types";
 import { APP_IDS } from "./appSpecs";
@@ -140,6 +141,14 @@ export const APP_ICON_MAP: Record<AppId, AppConfig> = {
     activeClass: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
     badgeClass:
       "bg-blue-500/10 text-blue-700 dark:text-blue-300 border-0 gap-1.5",
+  },
+  aegis: {
+    label: "AEGIS",
+    icon: <ShieldCheck size={14} strokeWidth={1.8} />,
+    activeClass:
+      "bg-amber-500/10 ring-1 ring-amber-500/20 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400",
+    badgeClass:
+      "bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 border-0 gap-1.5",
   },
   kimi: {
     label: "Kimi Code",

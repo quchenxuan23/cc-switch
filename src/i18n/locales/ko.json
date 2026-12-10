@@ -1328,7 +1328,8 @@
         "invalidResponse": "서비스가 잘못된 데이터를 반환했습니다",
         "unavailable": "서비스에서 데이터를 제공할 수 없습니다"
       }
-    }
+    },
+    "browsePlaceholderAegis": "예: /home/<사용자>/.aegis-v3"
   },
   "apps": {
     "claude": "Claude",
@@ -4627,7 +4628,8 @@
       "agy": "공식 스크립트로 설치",
       "copilot": "npm으로 설치",
       "omp": "공식 스크립트로 설치"
-    }
+    },
+    "aegisHelp": "AEGIS v3는 ~/.aegis-v3/config.json을 통해 멀티 모델 CTF 스웜 설정을 관리합니다."
   },
   "appPage": {
     "moreActions": "{{name}}에 대한 추가 작업",
@@ -5887,6 +5889,43 @@
       "collectFirst": "현재 Qoder에 로그인한 {{name}} 계정의 로그인 정보가 아직 CC Switch에 저장되지 않았습니다. 계정을 전환하면 이 정보가 덮어써지므로 먼저 인증 센터에 저장하세요.",
       "removeHint": "Qoder는 한 번에 한 계정만 로그인할 수 있습니다. 다른 공식 카드를 추가하면 전환됩니다",
       "statusLoading": "계정을 불러오는 중…"
+    }
+  },
+  "aegis": {
+    "form": {
+      "preset": "구성 프리셋",
+      "custom": "사용자 지정",
+      "api": "API 프로토콜",
+      "provider": "프로바이더",
+      "baseUrl": "Base URL",
+      "apiKey": "API 키(로컬 브리지/환경 변수 사용 시 선택)",
+      "leadModel": "리드 모델",
+      "model": "모델",
+      "reasoningEffort": "추론 강도",
+      "judgeModel": "심판 모델",
+      "asyncJudge": "비동기 심판",
+      "addJudge": "심판 추가",
+      "removeJudge": "심판 제거",
+      "tracks": "병렬 트랙",
+      "track": "트랙",
+      "addTrack": "트랙 추가",
+      "lane": "레인",
+      "trackPrompt": "트랙 프롬프트",
+      "swapModels": "대체 모델 풀",
+      "swapModel": "대체 모델",
+      "addSwapModel": "모델 추가",
+      "remove": "제거",
+      "maxSteps": "최대 단계 수",
+      "wrapUpMs": "마무리 시간 제한 (ms)",
+      "reproGraceMs": "재현 유예 시간 (ms)",
+      "invalidJson": "JSON은 AEGIS 구성 스키마 및 필드 제한을 따라야 합니다.",
+      "presets": {
+        "workbuddySwarm": "WorkBuddy 3-모델 스웜",
+        "deepseekAnthropic": "DeepSeek Anthropic",
+        "openaiCodex": "OpenAI Codex / Responses",
+        "anthropicClaude": "Anthropic Claude",
+        "openaiCompatible": "사용자 지정 OpenAI 호환 엔드포인트"
+      }
     }
   }
 }

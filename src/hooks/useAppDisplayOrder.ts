@@ -128,12 +128,14 @@ function resolveAppInstalledStatus(
     desktopInstalled: boolean | null;
     workbuddyInstalled: boolean | null;
     zcodeInstalled: boolean | null;
+    aegisInstalled: boolean | null;
     agyDesktopInstalled: boolean | null;
   },
 ): boolean | null {
   if (app === "claude-desktop") return ctx.desktopInstalled;
   if (app === "workbuddy") return ctx.workbuddyInstalled;
   if (app === "zcode") return ctx.zcodeInstalled;
+  if (app === "aegis") return ctx.aegisInstalled;
 
   const tool: ToolName | undefined =
     app === "qoder" ? ctx.qoderTool : CLI_TOOL_BY_APP[app];
@@ -222,6 +224,16 @@ export function useAppDisplayOrder(
     enabled: inTauri,
   });
 
+  const { data: aegisStatus, isPending: isAegisStatusPending } = useQuery({
+    queryKey: ["config-status", "aegis"],
+    queryFn: async () => {
+      const cfg = await settingsApi.getConfigStatus("aegis");
+      return { connected: cfg.exists, installed: cfg.exists };
+    },
+    staleTime: 30_000,
+    enabled: inTauri,
+  });
+
   const { data: agyDesktopStatus, isPending: isAgyDesktopStatusPending } =
     useQuery({
       queryKey: ["agy-desktop-status"],
@@ -270,6 +282,12 @@ export function useAppDisplayOrder(
       : !inTauri || isZcodeStatusPending
         ? null
         : false;
+  const aegisInstalled =
+    aegisStatus !== undefined
+      ? Boolean(aegisStatus.installed)
+      : !inTauri || isAegisStatusPending
+        ? null
+        : false;
   const agyDesktopInstalled =
     agyDesktopStatus !== undefined
       ? Boolean(agyDesktopStatus.installed)
@@ -287,11 +305,13 @@ export function useAppDisplayOrder(
         desktopInstalled,
         workbuddyInstalled,
         zcodeInstalled,
+        aegisInstalled,
         agyDesktopInstalled,
       });
     }
     return map;
   }, [
+    aegisInstalled,
     agyDesktopInstalled,
     baseOrder,
     desktopInstalled,

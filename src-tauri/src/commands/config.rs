@@ -87,6 +87,13 @@ pub async fn get_config_status(
                 path: file.to_string_lossy().to_string(),
             })
         }
+        AppType::Aegis => {
+            let file = crate::aegis_config::get_aegis_config_path();
+            Ok(ConfigStatus {
+                exists: file.exists(),
+                path: file.to_string_lossy().to_string(),
+            })
+        }
         AppType::Kimi => {
             let file = crate::kimi_config::config_path();
             Ok(ConfigStatus {
@@ -234,6 +241,7 @@ fn app_config_dir(app: &str) -> Result<std::path::PathBuf, String> {
         AppType::Hermes => crate::hermes_config::get_hermes_dir(),
         AppType::Pi => crate::pi_config::get_pi_agent_dir()?,
         AppType::Dsh => crate::dsh_config::data_dir(),
+        AppType::Aegis => crate::aegis_config::get_aegis_config_dir(),
         AppType::Kimi => crate::kimi_config::data_dir(),
         AppType::Omp => crate::omp_config::get_omp_agent_dir()?,
         AppType::Mcode => crate::mcode_config::config_path()

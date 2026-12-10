@@ -94,6 +94,13 @@ export const DIRECTORY_APPS = [
     syncsLive: false,
   },
   {
+    app: "aegis",
+    field: "aegisConfigDir",
+    defaultFolder: ".aegis-v3",
+    placeholderKey: "settings.browsePlaceholderAegis",
+    syncsLive: true,
+  },
+  {
     app: "agy",
     field: "agyConfigDir",
     defaultFolder: ".gemini",

@@ -1,4 +1,4 @@
-import { Monitor, Terminal } from "lucide-react";
+import { Monitor, ShieldCheck, Terminal } from "lucide-react";
 import type { AppId } from "@/lib/api";
 import { ProviderIcon } from "@/components/ProviderIcon";
 import { cn } from "@/lib/utils";
@@ -17,6 +17,7 @@ export const APP_DISPLAY_NAME: Record<AppId, string> = {
   mcode: "MiniMax Code",
   kimi: "Kimi Code",
   dsh: "DeepSeek Harness",
+  aegis: "AEGIS",
   qoder: "Qoder CLI",
   agy: "Antigravity",
   omp: "Oh My Pi",
@@ -39,6 +40,7 @@ const APP_ICON_NAME: Record<AppId, string> = {
   mcode: "minimax",
   kimi: "kimi",
   dsh: "deepseek",
+  aegis: "aegis",
   qoder: "qoder",
   agy: "antigravity",
   omp: "omp",
@@ -93,12 +95,16 @@ export function AppGlyph({
       )}
       style={{ width: size + 2, height: size + 2 }}
     >
-      <ProviderIcon
-        icon={APP_ICON_NAME[app]}
-        name=""
-        size={size}
-        showFallback={false}
-      />
+      {app === "aegis" ? (
+        <ShieldCheck size={size} strokeWidth={1.8} />
+      ) : (
+        <ProviderIcon
+          icon={APP_ICON_NAME[app]}
+          name=""
+          size={size}
+          showFallback={false}
+        />
+      )}
       {BadgeIcon && (
         <span
           className={cn(

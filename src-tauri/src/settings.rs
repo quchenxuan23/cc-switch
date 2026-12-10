@@ -86,6 +86,8 @@ pub struct VisibleApps {
     #[serde(default = "default_true")]
     pub dsh: bool,
     #[serde(default = "default_true")]
+    pub aegis: bool,
+    #[serde(default = "default_true")]
     pub agy: bool,
     #[serde(default = "default_true")]
     pub copilot: bool,
@@ -114,6 +116,7 @@ impl Default for VisibleApps {
             mcode: true,
             kimi: true,
             dsh: true,
+            aegis: true,
             agy: true,
             omp: true,
             copilot: true,
@@ -141,6 +144,7 @@ impl VisibleApps {
             AppType::Mcode => self.mcode,
             AppType::Kimi => self.kimi,
             AppType::Dsh => self.dsh,
+            AppType::Aegis => self.aegis,
             AppType::Agy => self.agy,
             AppType::Omp => self.omp,
             AppType::Copilot => self.copilot,
@@ -720,6 +724,8 @@ pub struct AppSettings {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dsh_config_dir: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub aegis_config_dir: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub agy_config_dir: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub copilot_config_dir: Option<String>,
@@ -765,6 +771,8 @@ pub struct AppSettings {
     /// 当前 Hermes 供应商 ID（本地存储，保持结构一致）
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub current_provider_hermes: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub current_provider_aegis: Option<String>,
     /// 当前 Antigravity CLI 供应商 ID
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub current_provider_agy: Option<String>,
@@ -903,6 +911,7 @@ impl Default for AppSettings {
             kimi_config_dir: None,
             omp_config_dir: None,
             dsh_config_dir: None,
+            aegis_config_dir: None,
             agy_config_dir: None,
             copilot_config_dir: None,
             workbuddy_config_dir: None,
@@ -919,6 +928,7 @@ impl Default for AppSettings {
             current_provider_opencode: None,
             current_provider_openclaw: None,
             current_provider_hermes: None,
+            current_provider_aegis: None,
             current_provider_agy: None,
             current_provider_copilot: None,
             current_provider_zcode: None,
@@ -963,6 +973,7 @@ impl AppSettings {
             &mut self.kimi_config_dir,
             &mut self.omp_config_dir,
             &mut self.dsh_config_dir,
+            &mut self.aegis_config_dir,
             &mut self.agy_config_dir,
             &mut self.copilot_config_dir,
             &mut self.workbuddy_config_dir,
@@ -1442,6 +1453,7 @@ pub fn get_override_dir(app: &AppType) -> Option<PathBuf> {
         AppType::Kimi => &settings.kimi_config_dir,
         AppType::Omp => &settings.omp_config_dir,
         AppType::Dsh => &settings.dsh_config_dir,
+        AppType::Aegis => &settings.aegis_config_dir,
         AppType::Agy => &settings.agy_config_dir,
         AppType::Copilot => &settings.copilot_config_dir,
         AppType::WorkBuddy => match crate::workbuddy_config::edition_for(&settings) {
@@ -1545,6 +1557,7 @@ pub fn get_current_provider(app_type: &AppType) -> Option<String> {
         AppType::OpenCode => settings.current_provider_opencode.clone(),
         AppType::OpenClaw => settings.current_provider_openclaw.clone(),
         AppType::Hermes => settings.current_provider_hermes.clone(),
+        AppType::Aegis => settings.current_provider_aegis.clone(),
         AppType::Agy => settings.current_provider_agy.clone(),
         AppType::Copilot => settings.current_provider_copilot.clone(),
         AppType::ZCode => settings.current_provider_zcode.clone(),
@@ -1574,6 +1587,7 @@ pub fn set_current_provider(app_type: &AppType, id: Option<&str>) -> Result<(), 
         AppType::OpenCode => settings.current_provider_opencode = id_owned.clone(),
         AppType::OpenClaw => settings.current_provider_openclaw = id_owned.clone(),
         AppType::Hermes => settings.current_provider_hermes = id_owned.clone(),
+        AppType::Aegis => settings.current_provider_aegis = id_owned.clone(),
         AppType::Agy => settings.current_provider_agy = id_owned.clone(),
         AppType::Copilot => settings.current_provider_copilot = id_owned.clone(),
         AppType::ZCode => settings.current_provider_zcode = id_owned.clone(),
@@ -1746,6 +1760,7 @@ mod tests {
             kimi_config_dir: Some("/custom/kimi".into()),
             omp_config_dir: Some("/custom/omp".into()),
             dsh_config_dir: Some("/custom/dsh".into()),
+            aegis_config_dir: Some("/custom/aegis".into()),
             agy_config_dir: Some("/custom/agy".into()),
             copilot_config_dir: Some("/custom/copilot".into()),
             workbuddy_edition: Some(WorkBuddyEdition::Cn),
@@ -1786,6 +1801,7 @@ mod tests {
             (AppType::Kimi, "kimi"),
             (AppType::Omp, "omp"),
             (AppType::Dsh, "dsh"),
+            (AppType::Aegis, "aegis"),
             (AppType::Agy, "agy"),
             (AppType::Copilot, "copilot"),
             (AppType::WorkBuddy, "workbuddy"),

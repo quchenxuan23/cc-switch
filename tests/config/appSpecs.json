@@ -84,6 +84,13 @@
     "stack": false
   },
   {
+    "id": "aegis",
+    "additive": false,
+    "localProxy": false,
+    "routeMode": false,
+    "stack": false
+  },
+  {
     "id": "agy",
     "additive": false,
     "localProxy": true,

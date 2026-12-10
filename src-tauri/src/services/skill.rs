@@ -801,6 +801,7 @@ impl SkillService {
                 }
             }
             AppType::ClaudeDesktop
+            | AppType::Aegis
             | AppType::Mcode
             | AppType::Kimi
             | AppType::Dsh
@@ -838,6 +839,7 @@ impl SkillService {
             }
             AppType::Claude => home.join(".claude").join("skills"),
             AppType::ClaudeDesktop => home.join(".claude-desktop").join("skills"),
+            AppType::Aegis => unreachable!("AEGIS does not support Skills"),
             AppType::Codex => home.join(".codex").join("skills"),
             AppType::Gemini => home.join(".gemini").join("skills"),
             AppType::GrokBuild => home.join(".grok").join("skills"),
@@ -905,7 +907,7 @@ impl SkillService {
 
     fn validate_skill_storage_destination(ssot_dir: &Path) -> Result<()> {
         for app in AppType::all() {
-            if matches!(app, AppType::ClaudeDesktop) {
+            if matches!(app, AppType::ClaudeDesktop | AppType::Aegis) {
                 continue;
             }
             let app_dir = Self::get_app_skills_dir(&app)?;

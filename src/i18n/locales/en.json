@@ -1328,7 +1328,8 @@
         "invalidResponse": "Service returned invalid data",
         "unavailable": "Service could not provide data"
       }
-    }
+    },
+    "browsePlaceholderAegis": "e.g., /home/<your-user>/.aegis-v3"
   },
   "apps": {
     "claude": "Claude",
@@ -4627,7 +4628,8 @@
       "agy": "Installs with the official script",
       "copilot": "Installs with npm",
       "omp": "Installs with the official script"
-    }
+    },
+    "aegisHelp": "AEGIS v3 manages ~/.aegis-v3/config.json (or WSL2 Ubuntu-Pwn /root/.aegis-v3/config.json) for multi-model CTF swarms."
   },
   "appPage": {
     "moreActions": "More actions for {{name}}",
@@ -5887,6 +5889,43 @@
       "collectFirst": "Qoder is signed in as {{name}}, which isn't saved yet. Switching would overwrite that sign-in, so save it in the Authorization Center first.",
       "removeHint": "Qoder can sign in to one account at a time. Add another official card to switch",
       "statusLoading": "Loading accounts…"
+    }
+  },
+  "aegis": {
+    "form": {
+      "preset": "Configuration preset",
+      "custom": "Custom",
+      "api": "API protocol",
+      "provider": "Provider",
+      "baseUrl": "Base URL",
+      "apiKey": "API key (optional for local bridge/env)",
+      "leadModel": "Lead model",
+      "model": "Model",
+      "reasoningEffort": "Reasoning effort",
+      "judgeModel": "Judge model",
+      "asyncJudge": "Asynchronous judge",
+      "addJudge": "Add judge",
+      "removeJudge": "Remove judge",
+      "tracks": "Parallel tracks",
+      "track": "Track",
+      "addTrack": "Add track",
+      "lane": "Lane",
+      "trackPrompt": "Track prompt",
+      "swapModels": "Swap models",
+      "swapModel": "Swap model",
+      "addSwapModel": "Add model",
+      "remove": "Remove",
+      "maxSteps": "Max steps",
+      "wrapUpMs": "Wrap-up timeout (ms)",
+      "reproGraceMs": "Reproduction grace (ms)",
+      "invalidJson": "JSON must match the AEGIS config schema and field limits.",
+      "presets": {
+        "workbuddySwarm": "WorkBuddy three-model swarm",
+        "deepseekAnthropic": "DeepSeek Anthropic",
+        "openaiCodex": "OpenAI Codex / Responses",
+        "anthropicClaude": "Anthropic Claude",
+        "openaiCompatible": "Custom OpenAI-compatible endpoint"
+      }
     }
   }
 }

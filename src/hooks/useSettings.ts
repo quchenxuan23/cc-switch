@@ -508,6 +508,10 @@ export function useSettings(options?: UseSettingsOptions): UseSettingsResult {
           invalidate(["providers", "claude-desktop"]);
           invalidate(CLAUDE_DESKTOP_STATUS_QUERY_KEY);
         }
+        if (dirChanged("aegisConfigDir")) {
+          invalidate(["providers", "aegis"]);
+          invalidate(["config-status", "aegis"]);
+        }
         if (dirChanged("mcodeConfigDir")) {
           invalidate(["providers", "mcode"]);
           invalidate(pluginKeys.installed("mcode"));

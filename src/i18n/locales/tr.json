@@ -1328,7 +1328,8 @@
         "invalidResponse": "Hizmet geçersiz veri döndürdü",
         "unavailable": "Hizmet veri sağlayamadı"
       }
-    }
+    },
+    "browsePlaceholderAegis": "örn. /home/<kullanici>/.aegis-v3"
   },
   "apps": {
     "claude": "Claude",
@@ -4540,7 +4541,8 @@
     },
     "workbuddyHelp": "WorkBuddy bir masaüstü uygulamasıdır; buradan kurulamaz veya yükseltilemez, kendini günceller. CC Switch ona seçilen sürümün yapılandırma dosyası (~/.workbuddy/models.json veya ~/.workbuddy-ai/models.json) üzerinden bağlanır.",
     "agyDesktopHelp": "Antigravity Desktop kendini günceller; buradan kurulamaz veya kaldırılamaz. ~/.gemini/config altındaki MCP, Skills ve istem yapılandırmasını Antigravity CLI ile ve kenar çubuğundaki aynı Antigravity girişini paylaşır; bu girişi yukarıdaki Antigravity CLI satırının anahtarı gösterir veya gizler. Yükleyiciyle kurulmamış kopyalar (örneğin arşivden çıkarılıp doğrudan çalıştırılanlar) \"Algılanamadı\" olarak görünebilir; bu, yapılandırmayı etkilemez.",
-    "zcodeHelp": "ZCode bir masaüstü uygulamasıdır; buradan kurulamaz veya güncellenemez, kendini günceller. CC Switch ona yapılandırma dosyası (~/.zcode/v2/provider_config.json) üzerinden bağlanır."
+    "zcodeHelp": "ZCode bir masaüstü uygulamasıdır; buradan kurulamaz veya güncellenemez, kendini günceller. CC Switch ona yapılandırma dosyası (~/.zcode/v2/provider_config.json) üzerinden bağlanır.",
+    "aegisHelp": "AEGIS v3, çok modelli CTF sürüleri için ~/.aegis-v3/config.json dosyasını yönetir."
   },
   "appPage": {
     "moreActions": "{{name}} için diğer işlemler",
@@ -5887,6 +5889,43 @@
       "collectFirst": "Qoder henüz kaydedilmemiş {{name}} ile oturum açmış. Geçiş bu oturumun üzerine yazar; önce Yetkilendirme Merkezi'nde kaydedin.",
       "removeHint": "Qoder aynı anda yalnızca bir hesapta oturum açabilir. Geçmek için başka bir resmi kart ekleyin",
       "statusLoading": "Hesaplar yükleniyor…"
+    }
+  },
+  "aegis": {
+    "form": {
+      "preset": "Yapılandırma ön ayarı",
+      "custom": "Özel",
+      "api": "API protokolü",
+      "provider": "Sağlayıcı",
+      "baseUrl": "Base URL",
+      "apiKey": "API anahtarı (yerel köprü/env için isteğe bağlı)",
+      "leadModel": "Lead modeli",
+      "model": "Model",
+      "reasoningEffort": "Akıl yürütme seviyesi",
+      "judgeModel": "Hakem modeli",
+      "asyncJudge": "Asenkron hakem",
+      "addJudge": "Hakem ekle",
+      "removeJudge": "Hakemi kaldır",
+      "tracks": "Paralel hatlar",
+      "track": "Hat",
+      "addTrack": "Hat ekle",
+      "lane": "Lane",
+      "trackPrompt": "Hat istemi",
+      "swapModels": "Yedek modeller",
+      "swapModel": "Yedek model",
+      "addSwapModel": "Model ekle",
+      "remove": "Kaldır",
+      "maxSteps": "Maks. adım",
+      "wrapUpMs": "Toparlama zaman aşımı (ms)",
+      "reproGraceMs": "Yeniden üretim süresi (ms)",
+      "invalidJson": "JSON, AEGIS yapılandırma şemasına ve alan sınırlarına uymalıdır.",
+      "presets": {
+        "workbuddySwarm": "WorkBuddy üç modelli sürü",
+        "deepseekAnthropic": "DeepSeek Anthropic",
+        "openaiCodex": "OpenAI Codex / Responses",
+        "anthropicClaude": "Anthropic Claude",
+        "openaiCompatible": "Özel OpenAI uyumlu uç nokta"
+      }
     }
   }
 }

@@ -463,6 +463,11 @@ pub(crate) fn build_provider_from_request(
         }
         AppType::Agy => build_agy_settings(request, api_format)?,
         AppType::Omp => build_omp_settings(request, api_format)?,
+        AppType::Aegis => {
+            return Err(AppError::InvalidInput(
+                "AEGIS providers must include their complete runtime configuration".into(),
+            ))
+        }
     };
 
     // Build usage script configuration if provided

@@ -90,7 +90,7 @@ macro_rules! app_flags {
                     AppType::Codebuddy => Some(&mut self.codebuddy),
                     AppType::ZCode => Some(&mut self.zcode),
                     AppType::Qoder => Some(&mut self.qoder),
-                    AppType::OpenClaw | AppType::ClaudeDesktop => None,
+                    AppType::OpenClaw | AppType::ClaudeDesktop | AppType::Aegis => None,
                 }
             }
 
@@ -334,6 +334,7 @@ pub enum AppType {
     Mcode,
     Kimi,
     Dsh,
+    Aegis,
     Agy,
     Omp,
     Copilot,
@@ -453,6 +454,13 @@ impl AppType {
                 route_mode: false,
                 stack: false,
             },
+            AppType::Aegis => AppSpec {
+                id: "aegis",
+                additive: false,
+                local_proxy: false,
+                route_mode: false,
+                stack: false,
+            },
             AppType::Agy => AppSpec {
                 id: "agy",
                 additive: false,
@@ -527,6 +535,7 @@ impl AppType {
             AppType::Mcode => "MiniMax Code",
             AppType::Kimi => "Kimi Code",
             AppType::Dsh => "DeepSeek Harness",
+            AppType::Aegis => "AEGIS",
             AppType::WorkBuddy => "WorkBuddy",
             AppType::Agy => "Antigravity",
             AppType::Omp => "Oh My Pi",
@@ -538,7 +547,7 @@ impl AppType {
     }
 
     /// 所有应用，按默认顺序
-    pub const ALL: [AppType; 19] = [
+    pub const ALL: [AppType; 20] = [
         AppType::Claude,
         AppType::ClaudeDesktop,
         AppType::Codex,
@@ -551,6 +560,7 @@ impl AppType {
         AppType::Mcode,
         AppType::Kimi,
         AppType::Dsh,
+        AppType::Aegis,
         AppType::Agy,
         AppType::Omp,
         AppType::Copilot,
@@ -615,6 +625,7 @@ impl FromStr for AppType {
             "mcode" => Ok(AppType::Mcode),
             "kimi" | "kimi-code" => Ok(AppType::Kimi),
             "dsh" | "deepseek-harness" => Ok(AppType::Dsh),
+            "aegis" => Ok(AppType::Aegis),
             "agy" | "antigravity" | "antigravity-cli" => Ok(AppType::Agy),
             "omp" | "oh-my-pi" | "oh_my_pi" | "ohmypi" => Ok(AppType::Omp),
             "copilot" | "copilot-cli" | "github-copilot" | "github-copilot-cli" => {
@@ -988,7 +999,8 @@ impl MultiAppConfig {
             | AppType::Omp
             | AppType::Copilot
             | AppType::WorkBuddy
-            | AppType::Codebuddy => return Ok(false),
+            | AppType::Codebuddy
+            | AppType::Aegis => return Ok(false),
         };
 
         prompts.insert(id, prompt);
@@ -1042,7 +1054,8 @@ impl MultiAppConfig {
                 | AppType::Omp
                 | AppType::Copilot
                 | AppType::WorkBuddy
-                | AppType::Codebuddy => continue, // Pi didn't exist in v3.6.x, skip
+                | AppType::Codebuddy
+                | AppType::Aegis => continue, // Pi didn't exist in v3.6.x, skip
             };
 
             for (id, entry) in old_servers {

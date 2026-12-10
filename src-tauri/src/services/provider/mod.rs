@@ -8415,7 +8415,7 @@ impl ProviderService {
             | AppType::Copilot
             | AppType::WorkBuddy
             | AppType::Codebuddy => Ok(String::new()),
-            AppType::ZCode | AppType::Qoder => Ok(String::new()),
+            AppType::ZCode | AppType::Qoder | AppType::Aegis => Ok(String::new()),
         }
     }
 
@@ -8442,7 +8442,7 @@ impl ProviderService {
             | AppType::Copilot
             | AppType::WorkBuddy
             | AppType::Codebuddy => Ok(String::new()),
-            AppType::ZCode | AppType::Qoder => Ok(String::new()),
+            AppType::ZCode | AppType::Qoder | AppType::Aegis => Ok(String::new()),
         }
     }
 
@@ -9217,6 +9217,9 @@ impl ProviderService {
             }
             AppType::Dsh => {
                 crate::dsh_config::validate_provider(&provider.id, &provider.settings_config)?;
+            }
+            AppType::Aegis => {
+                crate::aegis_config::validate_provider(&provider.settings_config)?;
             }
             AppType::Kimi => {
                 crate::kimi_config::validate_provider(&provider.id, &provider.settings_config)?

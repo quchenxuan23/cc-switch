@@ -1328,7 +1328,8 @@
         "invalidResponse": "服务返回无效数据",
         "unavailable": "服务无法提供数据"
       }
-    }
+    },
+    "browsePlaceholderAegis": "例如：/home/<你的用户名>/.aegis-v3"
   },
   "apps": {
     "claude": "Claude",
@@ -4627,7 +4628,8 @@
       "agy": "安装时运行官方安装脚本",
       "copilot": "通过 npm 安装",
       "omp": "安装时运行官方安装脚本"
-    }
+    },
+    "aegisHelp": "AEGIS v3 通过 ~/.aegis-v3/config.json（Windows 上自动探测 WSL2 Ubuntu-Pwn 的 /root/.aegis-v3/config.json）管理多模型 CTF 蜂群配置。"
   },
   "appPage": {
     "moreActions": "{{name}} 的更多操作",
@@ -5887,6 +5889,43 @@
       "collectFirst": "Qoder 现在登着还没收录的 {{name}}，切换会覆盖它的登录。请先在授权中心收录。",
       "removeHint": "Qoder 同时只能登录一个账号，添加另一张官方卡即可切换",
       "statusLoading": "正在读取账号…"
+    }
+  },
+  "aegis": {
+    "form": {
+      "preset": "配置预设",
+      "custom": "自定义",
+      "api": "API 协议",
+      "provider": "供应商",
+      "baseUrl": "Base URL",
+      "apiKey": "API Key（本地网桥或环境变量可留空）",
+      "leadModel": "主控 Lead 模型",
+      "model": "模型",
+      "reasoningEffort": "推理档位",
+      "judgeModel": "裁判模型",
+      "asyncJudge": "异步裁判模型",
+      "addJudge": "添加裁判",
+      "removeJudge": "移除裁判",
+      "tracks": "并行子轨",
+      "track": "子轨",
+      "addTrack": "添加子轨",
+      "lane": "Lane 标识",
+      "trackPrompt": "子轨提示词",
+      "swapModels": "换兵池",
+      "swapModel": "备用模型",
+      "addSwapModel": "添加模型",
+      "remove": "移除",
+      "maxSteps": "最大步数",
+      "wrapUpMs": "收尾超时（毫秒）",
+      "reproGraceMs": "复现宽限（毫秒）",
+      "invalidJson": "JSON 必须符合 AEGIS 配置结构与字段数量限制。",
+      "presets": {
+        "workbuddySwarm": "WorkBuddy 三核蜂群",
+        "deepseekAnthropic": "DeepSeek Anthropic",
+        "openaiCodex": "OpenAI Codex / Responses",
+        "anthropicClaude": "Anthropic Claude",
+        "openaiCompatible": "自定义 OpenAI 兼容端点"
+      }
     }
   }
 }

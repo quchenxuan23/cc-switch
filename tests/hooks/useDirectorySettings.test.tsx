@@ -78,6 +78,7 @@ describe("useDirectorySettings", () => {
       if (app === "kimi") return "/remote/kimi";
       if (app === "omp") return "/remote/omp";
       if (app === "dsh") return "/remote/dsh";
+      if (app === "aegis") return "/remote/aegis";
       if (app === "agy") return "/remote/agy";
       if (app === "copilot") return "/remote/copilot";
       if (app === "workbuddy") return "/remote/workbuddy";
@@ -114,6 +115,7 @@ describe("useDirectorySettings", () => {
       kimi: "/remote/kimi",
       omp: "/remote/omp",
       dsh: "/remote/dsh",
+      aegis: "/remote/aegis",
       agy: "/remote/agy",
       copilot: "/remote/copilot",
       workbuddy: "/remote/workbuddy",

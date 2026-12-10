@@ -35,6 +35,7 @@ export interface SkillApps {
   mcode?: boolean;
   kimi?: boolean;
   dsh?: boolean;
+  aegis?: boolean;
   qoder?: boolean;
   agy?: boolean;
   omp?: boolean;

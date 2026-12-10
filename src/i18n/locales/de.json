@@ -1328,7 +1328,8 @@
         "invalidResponse": "Der Dienst hat ungültige Daten zurückgegeben",
         "unavailable": "Der Dienst konnte keine Daten liefern"
       }
-    }
+    },
+    "browsePlaceholderAegis": "z. B. /home/<Benutzer>/.aegis-v3"
   },
   "apps": {
     "claude": "Claude",
@@ -4627,7 +4628,8 @@
       "agy": "Installiert mit dem offiziellen Skript",
       "copilot": "Installiert mit npm",
       "omp": "Installiert mit dem offiziellen Skript"
-    }
+    },
+    "aegisHelp": "AEGIS v3 verwaltet ~/.aegis-v3/config.json für Multi-Modell-CTF-Schwärme."
   },
   "appPage": {
     "moreActions": "Weitere Aktionen für {{name}}",
@@ -5887,6 +5889,43 @@
       "collectFirst": "Qoder ist als {{name}} angemeldet, das noch nicht gespeichert ist. Ein Wechsel würde diese Anmeldung überschreiben – speichere sie zuerst im Autorisierungscenter.",
       "removeHint": "Qoder kann jeweils nur bei einem Konto angemeldet sein. Füge eine andere offizielle Karte hinzu, um zu wechseln",
       "statusLoading": "Konten werden geladen…"
+    }
+  },
+  "aegis": {
+    "form": {
+      "preset": "Konfigurationsvorlage",
+      "custom": "Benutzerdefiniert",
+      "api": "API-Protokoll",
+      "provider": "Anbieter",
+      "baseUrl": "Basis-URL",
+      "apiKey": "API-Schlüssel (optional bei lokaler Bridge/Env)",
+      "leadModel": "Lead-Modell",
+      "model": "Modell",
+      "reasoningEffort": "Reasoning-Stufe",
+      "judgeModel": "Judge-Modell",
+      "asyncJudge": "Asynchroner Judge",
+      "addJudge": "Judge hinzufügen",
+      "removeJudge": "Judge entfernen",
+      "tracks": "Parallele Tracks",
+      "track": "Track",
+      "addTrack": "Track hinzufügen",
+      "lane": "Lane",
+      "trackPrompt": "Track-Prompt",
+      "swapModels": "Ersatzmodelle",
+      "swapModel": "Ersatzmodell",
+      "addSwapModel": "Modell hinzufügen",
+      "remove": "Entfernen",
+      "maxSteps": "Max. Schritte",
+      "wrapUpMs": "Abschluss-Timeout (ms)",
+      "reproGraceMs": "Reproduktionsfrist (ms)",
+      "invalidJson": "JSON muss dem AEGIS-Konfigurationsschema und den Feldlimits entsprechen.",
+      "presets": {
+        "workbuddySwarm": "WorkBuddy Drei-Modell-Schwarm",
+        "deepseekAnthropic": "DeepSeek Anthropic",
+        "openaiCodex": "OpenAI Codex / Responses",
+        "anthropicClaude": "Anthropic Claude",
+        "openaiCompatible": "Benutzerdefinierter OpenAI-kompatibler Endpunkt"
+      }
     }
   }
 }

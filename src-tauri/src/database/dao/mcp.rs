@@ -82,7 +82,7 @@ fn mcp_flag_column(app: &AppType) -> Option<&'static str> {
         AppType::Codebuddy => Some("enabled_codebuddy"),
         AppType::ZCode => Some("enabled_zcode"),
         AppType::Qoder => Some("enabled_qoder"),
-        AppType::ClaudeDesktop | AppType::OpenClaw => None,
+        AppType::ClaudeDesktop | AppType::OpenClaw | AppType::Aegis => None,
     }
 }
 
@@ -344,7 +344,7 @@ mod tests {
         let original = test_server();
         db.save_mcp_server(&original).expect("seed server");
 
-        for app in [AppType::ClaudeDesktop, AppType::OpenClaw] {
+        for app in [AppType::ClaudeDesktop, AppType::OpenClaw, AppType::Aegis] {
             let returned = db
                 .update_mcp_server_app_enabled("shared-server", &app, true)
                 .expect("toggle unsupported app")

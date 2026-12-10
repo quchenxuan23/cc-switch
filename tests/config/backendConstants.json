@@ -114,7 +114,7 @@
     "kimi_monthly_total",
     "kimi_monthly_code"
   ],
-  "quotaWarnBelowPercent": 20.0,
+  "quotaWarnBelowPercent": 20,
   "exchangeRateCurrencies": [
     "CNY",
     "EUR",
@@ -142,6 +142,7 @@
     "mcode": null,
     "kimi": null,
     "dsh": null,
+    "aegis": null,
     "agy": null,
     "omp": null,
     "copilot": null,
@@ -186,6 +187,7 @@
         "mcode": false,
         "kimi": false,
         "dsh": false,
+        "aegis": false,
         "agy": false,
         "omp": false,
         "copilot": false,
@@ -218,6 +220,7 @@
         "mcode": false,
         "kimi": false,
         "dsh": false,
+        "aegis": false,
         "agy": false,
         "omp": false,
         "copilot": false,
@@ -250,6 +253,7 @@
         "mcode": false,
         "kimi": false,
         "dsh": false,
+        "aegis": false,
         "agy": false,
         "omp": false,
         "copilot": false,
@@ -282,6 +286,7 @@
         "mcode": false,
         "kimi": false,
         "dsh": false,
+        "aegis": false,
         "agy": false,
         "omp": false,
         "copilot": false,
@@ -314,6 +319,7 @@
         "mcode": false,
         "kimi": false,
         "dsh": false,
+        "aegis": false,
         "agy": false,
         "omp": false,
         "copilot": false,
@@ -349,6 +355,7 @@
         "mcode": false,
         "kimi": false,
         "dsh": false,
+        "aegis": false,
         "agy": false,
         "omp": false,
         "copilot": false,
@@ -384,6 +391,7 @@
         "mcode": false,
         "kimi": false,
         "dsh": false,
+        "aegis": false,
         "agy": false,
         "omp": false,
         "copilot": false,
@@ -416,6 +424,7 @@
         "mcode": false,
         "kimi": false,
         "dsh": false,
+        "aegis": false,
         "agy": false,
         "omp": false,
         "copilot": false,
@@ -449,6 +458,7 @@
         "mcode": false,
         "kimi": false,
         "dsh": false,
+        "aegis": false,
         "agy": false,
         "omp": false,
         "copilot": false,
@@ -475,6 +485,7 @@
         "mcode",
         "kimi",
         "dsh",
+        "aegis",
         "agy",
         "omp",
         "copilot",
@@ -510,7 +521,8 @@
         "pi",
         "mcode",
         "kimi",
-        "dsh"
+        "dsh",
+        "aegis"
       ]
     },
     {
@@ -533,6 +545,7 @@
         "mcode",
         "kimi",
         "dsh",
+        "aegis",
         "agy",
         "omp",
         "copilot",
@@ -567,7 +580,8 @@
         "pi",
         "mcode",
         "kimi",
-        "dsh"
+        "dsh",
+        "aegis"
       ]
     }
   ]
