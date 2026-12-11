@@ -1,0 +1,104 @@
+name: Build Windows (AEGIS Edition)
+
+on:
+  push:
+    branches:
+      - feat/aegis-module
+  workflow_dispatch:
+
+concurrency:
+  group: build-windows-aegis-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-windows-x64:
+    name: Build Windows x64 MSI & Portable EXE
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '20'
+
+      - name: Read pinned Rust toolchain
+        id: rust-toolchain
+        shell: bash
+        run: |
+          channel=$(sed -nE 's/^channel *= *"([^"]+)".*/\1/p' rust-toolchain.toml)
+          test -n "$channel"
+          echo "channel=$channel" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: ${{ steps.rust-toolchain.outputs.channel }}
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Setup pnpm
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+        run: |
+          corepack enable
+          corepack install
+          node --version
+          pnpm --version
+
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Frontend typecheck & AEGIS unit tests
+        run: |
+          pnpm typecheck
+          pnpm vitest run tests/components/AegisProviderForm.test.tsx tests/config/appSpecs.test.ts tests/config/backendConstants.test.ts tests/config/localeParity.test.ts
+
+      - name: Rust check & AEGIS unit tests
+        working-directory: src-tauri
+        run: |
+          cargo check --all-targets
+          cargo test --lib aegis_config
+
+      - name: Build Windows x64 MSI & EXE (unsigned fork build)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          pnpm tauri build --bundles msi --config '{"bundle":{"createUpdaterArtifacts":false}}'
+
+      - name: Package Windows Artifacts
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path dist-aegis-win | Out-Null
+          $msi = Get-ChildItem -Path 'src-tauri/target/release/bundle/msi' -Recurse -Include *.msi -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($null -ne $msi) {
+            Copy-Item $msi.FullName 'dist-aegis-win/CC-Switch-AEGIS-Windows-x64.msi'
+            Write-Host "Copied MSI: $($msi.FullName)"
+          } else {
+            throw 'MSI installer not found under src-tauri/target/release/bundle/msi'
+          }
+          $exe = 'src-tauri/target/release/cc-switch.exe'
+          if (Test-Path $exe) {
+            Copy-Item $exe 'dist-aegis-win/cc-switch.exe'
+            $portableDir = 'dist-aegis-win/portable-tmp'
+            New-Item -ItemType Directory -Force -Path $portableDir | Out-Null
+            Copy-Item $exe $portableDir
+            @('# CC Switch AEGIS portable build', 'portable=true') | Set-Content -Path (Join-Path $portableDir 'portable.ini') -Encoding UTF8
+            Compress-Archive -Path "$portableDir/*" -DestinationPath 'dist-aegis-win/CC-Switch-AEGIS-Windows-x64-Portable.zip' -Force
+            Remove-Item -Recurse -Force $portableDir
+            Write-Host 'Created portable zip + standalone cc-switch.exe'
+          } else {
+            throw 'cc-switch.exe not found under src-tauri/target/release'
+          }
+
+      - name: Upload Windows Installer & EXE Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CC-Switch-AEGIS-Windows-x64
+          path: dist-aegis-win/*
+          retention-days: 14
