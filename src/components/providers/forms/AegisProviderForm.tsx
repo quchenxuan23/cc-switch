@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, RefreshCw, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -16,8 +16,15 @@ import {
 } from "@/components/ui/select";
 import JsonEditor from "@/components/JsonEditor";
 import { BasicFormFields } from "./BasicFormFields";
+import { ModelInputWithFetch } from "./shared";
 import type { ProviderFormProps, ProviderFormValues } from "./ProviderForm";
 import type { ProviderFormData } from "@/lib/schemas/provider";
+import {
+  fetchModelsForConfig,
+  showFetchModelsError,
+  type FetchedModel,
+} from "@/lib/api/model-fetch";
+import { toast } from "@/lib/toast";
 import { normalizeProviderKey } from "./helpers/providerKey";
 import { useDarkMode } from "@/hooks/useDarkMode";
 import { useProvidersQuery } from "@/lib/query/queries";
@@ -537,6 +544,12 @@ function EffortSelect({
   );
 }
 
+function endpointCacheKey(baseUrl: string | undefined, api: AegisApi | undefined): string {
+  const normalizedUrl = (baseUrl ?? "").trim().replace(/\/+$/, "");
+  const normalizedApi = (api ?? "").trim();
+  return `${normalizedApi}|${normalizedUrl}`;
+}
+
 function ModelEditor({
   id,
   title,
@@ -544,6 +557,9 @@ function ModelEditor({
   onChange,
   onRemove,
   track = false,
+  fetchedModels,
+  fetchingModels,
+  onFetchModels,
 }: {
   id: string;
   title: string;
@@ -551,6 +567,9 @@ function ModelEditor({
   onChange: (value: ModelConfig | TrackConfig) => void;
   onRemove?: () => void;
   track?: boolean;
+  fetchedModels: FetchedModel[];
+  fetchingModels: boolean;
+  onFetchModels: (overrideBaseUrl?: string, overrideApi?: AegisApi) => void;
 }) {
   const { t } = useTranslation();
   const model = value as TrackConfig;
@@ -606,13 +625,40 @@ function ModelEditor({
           value={value.api ?? "anthropic-messages"}
           onChange={(api) => update({ api })}
         />
-        <Field
-          id={`${id}-model`}
-          label={t("aegis.form.model", { defaultValue: "Model" })}
-          value={value.model ?? ""}
-          onChange={(modelName) => update({ model: modelName || undefined })}
-          required={!track}
-        />
+        <div className="min-w-0 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <Label htmlFor={`${id}-model`}>
+              {t("aegis.form.model", { defaultValue: "Model" })}
+            </Label>
+            {fetchedModels.length > 0 && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="h-6 px-1.5 text-xs text-muted-foreground"
+                onClick={() =>
+                  onFetchModels(value.base_url?.trim() || undefined, value.api)
+                }
+                disabled={fetchingModels}
+                aria-label={t("providerForm.fetchModels")}
+              >
+                <RefreshCw className="mr-1 h-3 w-3" />
+                {t("providerForm.fetchModels")}
+              </Button>
+            )}
+          </div>
+          <ModelInputWithFetch
+            id={`${id}-model`}
+            value={value.model ?? ""}
+            onChange={(modelName) => update({ model: modelName || undefined })}
+            placeholder="deepseek-v4.1-flash"
+            fetchedModels={fetchedModels}
+            isLoading={fetchingModels}
+            onFetch={() =>
+              onFetchModels(value.base_url?.trim() || undefined, value.api)
+            }
+          />
+        </div>
         <Field
           id={`${id}-base-url`}
           label={t("aegis.form.baseUrl", { defaultValue: "Base URL override" })}
@@ -655,6 +701,11 @@ export function AegisProviderForm({
   const [presetId, setPresetId] = useState("custom");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [fetchedModelsByKey, setFetchedModelsByKey] = useState<
+    Record<string, FetchedModel[]>
+  >({});
+  const [fetchingKeys, setFetchingKeys] = useState<Record<string, boolean>>({});
+  const fetchEpochByKeyRef = useRef<Record<string, number>>({});
   const [generatedKey] = useState(() => `aegis-${generateUUID()}`);
   const form = useForm<ProviderFormData>({
     defaultValues: {
@@ -691,6 +742,82 @@ export function AegisProviderForm({
   useEffect(() => {
     onAccountLoginChange?.(false);
   }, [onAccountLoginChange]);
+
+  const leadEndpointKey = endpointCacheKey(config.base_url, config.api);
+  const modelsForSlot = (
+    overrideBaseUrl?: string,
+    overrideApi?: AegisApi,
+  ): FetchedModel[] => {
+    const key = endpointCacheKey(
+      overrideBaseUrl?.trim() ? overrideBaseUrl : config.base_url,
+      overrideApi ?? config.api,
+    );
+    return fetchedModelsByKey[key] ?? [];
+  };
+  const isFetchingSlot = (
+    overrideBaseUrl?: string,
+    overrideApi?: AegisApi,
+  ): boolean => {
+    const key = endpointCacheKey(
+      overrideBaseUrl?.trim() ? overrideBaseUrl : config.base_url,
+      overrideApi ?? config.api,
+    );
+    return Boolean(fetchingKeys[key]);
+  };
+
+  const handleFetchModels = async (
+    overrideBaseUrl?: string,
+    overrideApi?: AegisApi,
+  ) => {
+    const targetUrl = (overrideBaseUrl ?? config.base_url ?? "").trim();
+    const targetApi = overrideApi ?? config.api;
+    const targetKey = (config.api_key ?? "").trim();
+    if (!targetUrl || !isHttpUrl(targetUrl)) {
+      showFetchModelsError(null, t, {
+        hasApiKey: Boolean(targetKey),
+        hasBaseUrl: false,
+      });
+      return;
+    }
+    const cacheKey = endpointCacheKey(targetUrl, targetApi);
+    const epoch = (fetchEpochByKeyRef.current[cacheKey] ?? 0) + 1;
+    fetchEpochByKeyRef.current[cacheKey] = epoch;
+    setFetchingKeys((prev) => ({ ...prev, [cacheKey]: true }));
+    try {
+      const models = await fetchModelsForConfig(
+        targetUrl,
+        targetKey,
+        false,
+        undefined,
+        undefined,
+        { apiFormat: targetApi },
+      );
+      if (fetchEpochByKeyRef.current[cacheKey] !== epoch) return;
+      if (models.length === 0) {
+        toast.info(t("providerForm.fetchModelsEmpty"));
+        setFetchedModelsByKey((prev) => {
+          const next = { ...prev };
+          delete next[cacheKey];
+          return next;
+        });
+      } else {
+        setFetchedModelsByKey((prev) => ({ ...prev, [cacheKey]: models }));
+        toast.success(
+          t("providerForm.fetchModelsSuccess", { count: models.length }),
+        );
+      }
+    } catch (fetchErr) {
+      if (fetchEpochByKeyRef.current[cacheKey] !== epoch) return;
+      showFetchModelsError(fetchErr, t, {
+        hasApiKey: Boolean(targetKey),
+        hasBaseUrl: true,
+      });
+    } finally {
+      if (fetchEpochByKeyRef.current[cacheKey] === epoch) {
+        setFetchingKeys((prev) => ({ ...prev, [cacheKey]: false }));
+      }
+    }
+  };
 
   const updateConfig = (next: AegisConfig) => {
     setConfig(next);
@@ -817,14 +944,38 @@ export function AegisProviderForm({
                 }
                 type="password"
               />
-              <Field
-                id="aegis-model"
-                label={t("aegis.form.leadModel", { defaultValue: "Lead model" })}
-                value={config.model ?? ""}
-                onChange={(model) =>
-                  updateConfig({ ...config, model: model || undefined })
-                }
-              />
+              <div className="min-w-0 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <Label htmlFor="aegis-model">
+                    {t("aegis.form.leadModel", { defaultValue: "Lead model" })}
+                  </Label>
+                  {(fetchedModelsByKey[leadEndpointKey]?.length ?? 0) > 0 && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      className="h-6 px-1.5 text-xs text-muted-foreground"
+                      onClick={() => void handleFetchModels()}
+                      disabled={Boolean(fetchingKeys[leadEndpointKey])}
+                      aria-label={t("providerForm.fetchModels")}
+                    >
+                      <RefreshCw className="mr-1 h-3 w-3" />
+                      {t("providerForm.fetchModels")}
+                    </Button>
+                  )}
+                </div>
+                <ModelInputWithFetch
+                  id="aegis-model"
+                  value={config.model ?? ""}
+                  onChange={(model) =>
+                    updateConfig({ ...config, model: model || undefined })
+                  }
+                  placeholder="glm-5.4"
+                  fetchedModels={fetchedModelsByKey[leadEndpointKey] ?? []}
+                  isLoading={Boolean(fetchingKeys[leadEndpointKey])}
+                  onFetch={() => void handleFetchModels()}
+                />
+              </div>
               <EffortSelect
                 id="aegis-reasoning-effort"
                 value={config.reasoning_effort ?? "high"}
@@ -860,6 +1011,15 @@ export function AegisProviderForm({
                 onChange={(judge_model) =>
                   updateConfig({ ...config, judge_model: judge_model as ModelConfig })
                 }
+                fetchedModels={modelsForSlot(
+                  config.judge_model.base_url,
+                  config.judge_model.api,
+                )}
+                fetchingModels={isFetchingSlot(
+                  config.judge_model.base_url,
+                  config.judge_model.api,
+                )}
+                onFetchModels={(u, a) => void handleFetchModels(u, a)}
               />
             )}
           </section>
@@ -897,6 +1057,9 @@ export function AegisProviderForm({
                     tracks: (config.tracks ?? []).filter((_, i) => i !== index),
                   })
                 }
+                fetchedModels={modelsForSlot(track.base_url, track.api)}
+                fetchingModels={isFetchingSlot(track.base_url, track.api)}
+                onFetchModels={(u, a) => void handleFetchModels(u, a)}
               />
             ))}
           </section>
@@ -933,6 +1096,9 @@ export function AegisProviderForm({
                     swap_models: (config.swap_models ?? []).filter((_, i) => i !== index),
                   })
                 }
+                fetchedModels={modelsForSlot(model.base_url, model.api)}
+                fetchingModels={isFetchingSlot(model.base_url, model.api)}
+                onFetchModels={(u, a) => void handleFetchModels(u, a)}
               />
             ))}
           </section>
